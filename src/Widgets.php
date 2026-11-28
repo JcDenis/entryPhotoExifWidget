@@ -252,12 +252,12 @@ class Widgets
         }
 
         # Path and url
-        $p_url  = App::blog()->settings()->get('system')->getStr('public_url', false);
-        $p_site = (string) preg_replace('#^(.+?//.+?)/(.*)$#', '$1', App::blog()->url());
-        $p_root = App::blog()->publicPath();
+        $public_url = App::blog()->settings()->get('system')->getStr('public_url', false);
+        $p_site     = (string) preg_replace('#^(.+?//.+?)/(.*)$#', '$1', App::blog()->url());
+        $p_root     = App::blog()->publicPath();
 
         # Image pattern
-        $pattern = '(?:' . preg_quote($p_site, '/') . ')?' . preg_quote($p_url, '/');
+        $pattern = '(?:' . preg_quote($p_site, '/') . ')?' . preg_quote($public_url, '/');
         $pattern = sprintf('/<img.+?src="%s(.*?\.(?:jpg|jpeg|png|gif))"[^>]+/msu', $pattern);
 
         # No image
@@ -304,7 +304,7 @@ class Widgets
             if (!empty($size)) {
                 $t = $p_root . '/' . $info['dirname'] . '/.' . $base . '_' . $size . '.jpg';
                 if (file_exists($t)) {
-                    $thb = $p_url . (dirname($img) != '/' ? dirname($img) : '') . '/.' . $base . '_' . $size . '.jpg';
+                    $thb = $public_url . (dirname($img) != '/' ? dirname($img) : '') . '/.' . $base . '_' . $size . '.jpg';
                 }
             }
 
