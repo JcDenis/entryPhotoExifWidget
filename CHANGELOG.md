@@ -1,3 +1,7 @@
+entryPhotoExifWidget 1.10 - 2026.11.28
+===========================================================
+* [refactor] Rename a local variable named like a deprecated Dotclear global (false positive of compatibility checks)
+
 entryPhotoExifWidget 1.9.1 - 2026.11.15
 ===========================================================
 * [lang] Do not override core translations
