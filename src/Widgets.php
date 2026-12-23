@@ -225,8 +225,8 @@ class Widgets
             }
 
             # Thumbnail
-            if (is_string($img['title']) && is_string($img['thumb'])) {
-                $content = sprintf(self::$widget_thumb, $img['title'], $img['thumb']) .
+            if (is_string($img['thumb'])) {
+                $content = sprintf(self::$widget_thumb, is_string($img['title']) ? $img['title'] : '', $img['thumb']) .
                 $content;
             }
             $contents .= $content;
@@ -302,9 +302,14 @@ class Widgets
 
             # Find thumbnail
             if (!empty($size)) {
-                $t = $p_root . '/' . $info['dirname'] . '/.' . $base . '_' . $size . '.jpg';
-                if (file_exists($t)) {
-                    $thb = $public_url . (dirname($img) != '/' ? dirname($img) : '') . '/.' . $base . '_' . $size . '.jpg';
+                $t = '/.' . $base . '_' . $size;
+                // Thumbnails format depends on image and on blog settings
+                foreach (['.jpg', '.png', '.webp', '.avif'] as $end) {
+                    if (file_exists($p_root . '/' . $info['dirname'] . $t . $end)) {
+                        $thb = $public_url . (dirname($img) != '/' ? dirname($img) : '') . $t . $end;
+
+                        break;
+                    }
                 }
             }
 
