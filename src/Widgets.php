@@ -449,8 +449,8 @@ class Widgets
 
         # FNumber
         if (!empty($m['FNumber']) && is_string($m['FNumber'])) {
-            $ap                  = sscanf($m['FNumber'], '%d/%d');
-            $metas['FNumber'][1] = $ap ? 'f/' . ($ap[0] / $ap[1]) : $m['FNumber'];
+            $ap                  = self::getFraction($m['FNumber']);
+            $metas['FNumber'][1] = $ap === '' ? '' : 'f/' . $ap;
         }
 
         # ISOSpeedRatings
@@ -462,8 +462,8 @@ class Widgets
 
         # FocalLength
         if (!empty($m['FocalLength']) && is_string($m['FocalLength'])) {
-            $fl                      = sscanf($m['FocalLength'], '%d/%d');
-            $metas['FocalLength'][1] = $fl ? $fl[0] / $fl[1] . 'mm' : $m['FocalLength'];
+            $fl                      = self::getFraction($m['FocalLength']);
+            $metas['FocalLength'][1] = $fl === '' ? '' : $fl . 'mm';
         }
 
         # ExposureBiasValue
@@ -477,5 +477,26 @@ class Widgets
         }
 
         return $metas;
+    }
+
+    /**
+     * Get value of an EXIF number, written as a fraction ("28/10") or not ("2.8").
+     *
+     * Some cameras and lenses write "0/0" for an unknown value.
+     *
+     * @return  string  The value, empty if unknown
+     */
+    private static function getFraction(string $value): string
+    {
+        $parts = explode('/', $value, 2);
+        if (!is_numeric($parts[0])) {
+            return Html::escapeHTML($value);
+        }
+        $divisor = $parts[1] ?? '1';
+        if (!is_numeric($divisor) || (float) $divisor === 0.0 || (float) $parts[0] === 0.0) {
+            return '';
+        }
+
+        return (string) round((float) $parts[0] / (float) $divisor, 2);
     }
 }
