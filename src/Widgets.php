@@ -199,7 +199,7 @@ class Widgets
         $images = self::getImageSource($text, is_string($w->get('thumbsize')) ? $w->get('thumbsize') : 't');
 
         # No images
-        if (empty($images)) {
+        if ($images === []) {
             return '';
         }
 
@@ -264,13 +264,15 @@ class Widgets
         if (!preg_match_all($pattern, $subject, $m)) {
             return [];
         }
-
-        $res         = $duplicate = [];
+        $res = [];
+        $duplicate = [];
         $allowed_ext = ['.jpg', '.JPG', '.jpeg', '.JPEG', '.png', '.PNG', '.gif', '.GIF'];
 
         # Loop through images
         foreach ($m[1] as $i => $img) {
-            $src  = $thb = $alt = false;
+            $src = false;
+            $thb = false;
+            $alt = false;
             $info = Path::info($img);
             $base = $info['base'];
             $ext  = $info['extension'];
@@ -293,7 +295,7 @@ class Widgets
             }
 
             # No file
-            if (!$src || in_array($src, $duplicate)) {
+            if (!$src || in_array($src, $duplicate, true)) {
                 continue;
             }
 
@@ -306,7 +308,7 @@ class Widgets
                 // Thumbnails format depends on image and on blog settings
                 foreach (['.jpg', '.png', '.webp', '.avif'] as $end) {
                     if (file_exists($p_root . '/' . $info['dirname'] . $t . $end)) {
-                        $thb = $public_url . (dirname($img) != '/' ? dirname($img) : '') . $t . $end;
+                        $thb = $public_url . (dirname($img) !== '/' ? dirname($img) : '') . $t . $end;
 
                         break;
                     }
