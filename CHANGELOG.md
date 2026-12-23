@@ -1,3 +1,7 @@
+entryPhotoExifWidget 1.12 - 2026.12.23
+===========================================================
+* [fix] Division by zero with photos without valid aperture or focal length
+
 entryPhotoExifWidget 1.11 - 2026.12.23
 ===========================================================
 * [fix] Show thumbnails in PNG, WebP or AVIF format, and those of images without alternative text (#2, #3)
