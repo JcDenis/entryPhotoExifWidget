@@ -1,3 +1,8 @@
+entryPhotoExifWidget 1.11 - 2026.12.23
+===========================================================
+* [fix] Show thumbnails in PNG, WebP or AVIF format, and those of images without alternative text (#2, #3)
+* [refactor] Apply Rector suggestions
+
 entryPhotoExifWidget 1.10 - 2026.11.28
 ===========================================================
 * [refactor] Rename a local variable named like a deprecated Dotclear global (false positive of compatibility checks)
